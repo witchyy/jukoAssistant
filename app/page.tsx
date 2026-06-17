@@ -177,10 +177,12 @@ try {
 }
 
 return ( <div className="min-h-screen bg-[#1f2d24] flex items-start justify-center relative px-4 py-6 text-[#f3efe4] overflow-y-auto">
-{/* BACKGROUND BLUR */} <div className="absolute w-[500px] h-[500px] bg-[#516d5b] opacity-20 blur-3xl rounded-full top-[-120px] left-[-120px]" /> <div className="absolute w-[400px] h-[400px] bg-[#c7b8a2] opacity-10 blur-3xl rounded-full bottom-[-120px] right-[-120px]" />
+{/* BACKGROUND BLUR */} <div className="fixed w-[500px] h-[500px] bg-[#516d5b] opacity-20 blur-3xl rounded-full top-[-120px] left-[-120px] pointer-events-none" />
+
+<div className="fixed w-[400px] h-[400px] bg-[#c7b8a2] opacity-10 blur-3xl rounded-full bottom-[-120px] right-[-120px] pointer-events-none" />
 
   {/* PHONE CONTAINER */}
- <div className="relative z-10 w-full max-w-md h-[85vh] min-h-[700px] bg-[#2d3f34]/90 backdrop-blur-xl border border-[#607767] rounded-[38px] shadow-[0_0_60px_rgba(0,0,0,0.45)] overflow-hidden flex flex-col">
+ <div className="relative z-10 w-full max-w-md h-[90vh] max-h-[850px] bg-[#2d3f34]/90 backdrop-blur-xl border border-[#607767] rounded-[38px] shadow-[0_0_60px_rgba(0,0,0,0.45)] overflow-hidden flex flex-col">
 
     {/* HEADER */}
     <div className="px-5 py-5 border-b border-[#4d6655] bg-[#32463a]/90 backdrop-blur-md">
@@ -206,8 +208,7 @@ return ( <div className="min-h-screen bg-[#1f2d24] flex items-start justify-cent
     </div>
 
     {/* CHAT AREA */}
-    <div className="flex-1 overflow-y-auto px-4 py-6 space-y-5 bg-gradient-to-b from-[#2a3b31] to-[#243229] scrollbar-thin scrollbar-thumb-[#506756] scrollbar-track-transparent">
-
+    <div className="flex-1 min-h-0 overflow-y-auto px-4 py-6 space-y-5 bg-gradient-to-b from-[#2a3b31] to-[#243229] scroll-smooth">
       {messages.map((msg, index) => (
         <div
           key={index}
